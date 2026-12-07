@@ -1,0 +1,341 @@
+/* AUTO-INJECTED LIGHT MODE SUPPORT V2 */
+:root {
+    --bg-0: #0b1220;
+    --bg-1: #0f1b2d;
+    --primary: #3b82f6;
+    --primary-dark: #1e40af;
+    --accent: #38bdf8;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --glass: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(148, 163, 184, 0.2);
+}
+
+body.light-mode {
+    --bg-0: #f4f7f6;
+    --bg-1: #ffffff;
+    --primary: #3b82f6;
+    --primary-dark: #1e40af;
+    --accent: #38bdf8;
+    --text: #333333;
+    --muted: #555555;
+    --glass: rgba(255, 255, 255, 0.9);
+    --glass-border: rgba(0, 0, 0, 0.1);
+    background-color: var(--bg-0) !important;
+    background-image: none !important;
+    color: var(--text) !important;
+}
+
+body.light-mode .card, body.light-mode table, body.light-mode .small-box {
+    background: var(--glass) !important;
+    border-color: var(--glass-border) !important;
+    color: var(--text) !important;
+}
+
+body.light-mode h1, body.light-mode h2, body.light-mode h3, body.light-mode h4, body.light-mode strong, body.light-mode span, body.light-mode div {
+    color: var(--text);
+}
+
+body.light-mode td, body.light-mode th {
+    color: var(--text) !important;
+    border-color: var(--glass-border) !important;
+}
+
+body.light-mode label, body.light-mode p {
+    color: var(--text) !important;
+}
+
+body.light-mode input, body.light-mode select, body.light-mode textarea {
+    background: rgba(0,0,0,0.03) !important;
+    color: var(--text) !important;
+    border-color: rgba(0,0,0,0.15) !important;
+}
+
+body.light-mode .empty-state, body.light-mode .empty-state i {
+    color: var(--muted) !important;
+}
+
+body.light-mode .reset-btn, body.light-mode .back-btn, body.light-mode .page-btn:not(.active), body.light-mode a:not(td a) button, body.light-mode button[type="button"]:not(td button) {
+    color: var(--text) !important;
+    background: rgba(0, 0, 0, 0.05) !important;
+    border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+body.light-mode .reset-btn:hover, body.light-mode .back-btn:hover, body.light-mode .page-btn:not(.active):hover, body.light-mode a:not(td a) button:hover, body.light-mode button[type="button"]:not(td button):hover {
+    background: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* ROOT VARIABLES */
+:root {
+    --radius: 14px;
+}
+
+/* GLOBAL BACKGROUND ANIMATION (Dark) */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, -apple-system, sans-serif;
+    min-height: 100vh;
+    color: #e2e8f0;
+
+    background-color: #0b1220;
+    background-image:
+        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.25) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(56, 189, 248, 0.18) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(30, 64, 175, 0.20) 0px, transparent 55%),
+        radial-gradient(at 100% 100%, rgba(15, 23, 42, 0.6) 0px, transparent 50%);
+
+    background-attachment: fixed;
+
+    /* No page-load fade: fading the body in from transparent let the
+       browser's white canvas show through as a flash on every navigation.
+       The header paints this background before the first frame instead. */
+}
+
+/* Reduce motion support */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* DASHBOARD GRID */
+.stats-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 20px;
+    align-items: stretch;
+}
+
+/* SMALL BOX (CARD) - Dark Glass */
+.small-box {
+    position: relative;
+    flex: 1 1 calc(25% - 16px);
+    min-width: 240px;
+
+    border-radius: var(--radius);
+    overflow: hidden;
+    color: #fff;
+
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    will-change: transform;
+}
+
+/* inner content */
+.small-box .inner {
+    padding: 18px 16px;
+}
+
+.small-box h3 {
+    font-size: 40px;
+    font-weight: 800;
+    margin: 0;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    transition: transform 0.25s ease;
+}
+
+.small-box p {
+    font-size: 14px;
+    margin-top: 6px;
+    opacity: 0.95;
+}
+
+.small-box small {
+    display: inline-block;
+    margin-top: 5px;
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+/* ICON */
+.small-box .icon {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    font-size: 68px;
+    opacity: 0.18;
+    transition: transform 0.35s ease, opacity 0.3s ease;
+    will-change: transform, opacity;
+}
+
+/* HOVER EFFECTS */
+.small-box:hover {
+    transform: translateY(-8px) scale(1.02);
+    filter: brightness(1.08);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.small-box:hover .icon {
+    transform: rotate(-8deg) scale(1.12);
+    opacity: 0.28;
+}
+
+.small-box:hover h3 {
+    transform: translateY(-2px);
+}
+
+/* SHINE EFFECT */
+.small-box::before {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    background: linear-gradient(
+        120deg,
+        transparent 35%,
+        rgba(255,255,255,0.25) 50%,
+        transparent 65%
+    );
+    transform: rotate(25deg) translateX(-30%);
+    opacity: 0;
+    transition: opacity 0.4s ease, transform 0.7s ease;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.small-box:hover::before {
+    opacity: 1;
+    transform: rotate(25deg) translateX(40%);
+}
+
+/* FOOTER LINK */
+.small-box-footer {
+    display: block;
+    text-align: center;
+    padding: 6px 0;
+    font-size: 13px;
+    text-decoration: none;
+    color: rgba(255,255,255,0.85);
+    background: rgba(0,0,0,0.25);
+    transition: 0.3s ease;
+}
+
+.small-box-footer:hover {
+    background: rgba(0,0,0,0.4);
+    color: #fff;
+}
+
+/* COLOR SYSTEM (Updated for Dark Theme) */
+.bg-teal   { background: linear-gradient(135deg, #14b8a6, #0f766e); }
+.bg-green  { background: linear-gradient(135deg, #22c55e, #166534); }
+.bg-yellow { background: linear-gradient(135deg, #fbbf24, #d97706); color: #1f2937; }
+.bg-red    { background: linear-gradient(135deg, #ef4444, #991b1b); }
+
+.bg-blue   { background: linear-gradient(135deg, #3b82f6, #1e40af); }
+.bg-purple { background: linear-gradient(135deg, #8b5cf6, #4c1d95); }
+.bg-orange { background: linear-gradient(135deg, #f97316, #c2410c); }
+.bg-indigo { background: linear-gradient(135deg, #6366f1, #312e81); }
+
+.bg-yellow h3,
+.bg-yellow p {
+    color: #1f2937;
+}
+
+/* BACK BUTTON */
+.back-button-container {
+    margin-bottom: 20px;
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 14px;
+    color: #e2e8f0;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.back-btn:hover {
+    transform: translateY(-3px);
+    background: rgba(59,130,246,0.15);
+    color: #60a5fa;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+    .small-box {
+        flex: 1 1 calc(50% - 16px);
+    }
+
+    .container {
+        padding: 18px;
+    }
+
+    .small-box h3 {
+        font-size: 34px;
+    }
+}
+
+@media (max-width: 768px) {
+    .stats-grid {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .small-box {
+        flex: 1 1 100%;
+        min-width: 100%;
+    }
+
+    .small-box h3 {
+        font-size: 30px;
+    }
+
+    .small-box .icon {
+        font-size: 55px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        background-attachment: scroll;
+    }
+
+    .container {
+        padding: 14px;
+    }
+
+    .stats-grid {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .small-box h3 {
+        font-size: 26px;
+    }
+
+    .small-box .icon {
+        font-size: 48px;
+        opacity: 0.12;
+    }
+}
+
+@media (max-width: 360px) {
+    .small-box h3 {
+        font-size: 24px;
+    }
+
+    .small-box .inner {
+        padding: 16px;
+    }
+}
+
+/* MOBILE BACK BUTTON */
+@media (max-width: 480px) {
+    .back-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+
+

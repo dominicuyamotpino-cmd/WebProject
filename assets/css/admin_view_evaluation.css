@@ -1,0 +1,287 @@
+/* AUTO-INJECTED LIGHT MODE SUPPORT V2 */
+:root {
+    --bg-0: #0b1220;
+    --bg-1: #0f1b2d;
+    --primary: #3b82f6;
+    --primary-dark: #1e40af;
+    --accent: #38bdf8;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --glass: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(148, 163, 184, 0.2);
+}
+
+body.light-mode {
+    --bg-0: #f4f7f6;
+    --bg-1: #ffffff;
+    --primary: #3b82f6;
+    --primary-dark: #1e40af;
+    --accent: #38bdf8;
+    --text: #333333;
+    --muted: #555555;
+    --glass: rgba(255, 255, 255, 0.9);
+    --glass-border: rgba(0, 0, 0, 0.1);
+    background-color: var(--bg-0) !important;
+    background-image: none !important;
+    color: var(--text) !important;
+}
+
+body.light-mode .card, body.light-mode table, body.light-mode .small-box {
+    background: var(--glass) !important;
+    border-color: var(--glass-border) !important;
+    color: var(--text) !important;
+}
+
+body.light-mode h1, body.light-mode h2, body.light-mode h3, body.light-mode h4, body.light-mode strong, body.light-mode span, body.light-mode div {
+    color: var(--text);
+}
+
+body.light-mode td, body.light-mode th {
+    color: var(--text) !important;
+    border-color: var(--glass-border) !important;
+}
+
+body.light-mode label, body.light-mode p {
+    color: var(--text) !important;
+}
+
+body.light-mode input, body.light-mode select, body.light-mode textarea {
+    background: rgba(0,0,0,0.03) !important;
+    color: var(--text) !important;
+    border-color: rgba(0,0,0,0.15) !important;
+}
+
+body.light-mode .empty-state, body.light-mode .empty-state i {
+    color: var(--muted) !important;
+}
+
+body.light-mode .reset-btn, body.light-mode .back-btn, body.light-mode .page-btn:not(.active), body.light-mode a:not(td a) button, body.light-mode button[type="button"]:not(td button) {
+    color: var(--text) !important;
+    background: rgba(0, 0, 0, 0.05) !important;
+    border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+body.light-mode .reset-btn:hover, body.light-mode .back-btn:hover, body.light-mode .page-btn:not(.active):hover, body.light-mode a:not(td a) button:hover, body.light-mode button[type="button"]:not(td button):hover {
+    background: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* GLOBAL BASE */
+body {
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #0b1220;
+    margin: 0;
+    padding: 0;
+    color: #e2e8f0;
+
+    background-image:
+        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.22), transparent 55%),
+        radial-gradient(at 100% 0%, rgba(56, 189, 248, 0.12), transparent 50%),
+        radial-gradient(at 50% 100%, rgba(30, 64, 175, 0.18), transparent 55%);
+    background-attachment: fixed;
+}
+
+/* PAGE CONTAINER */
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* HEADER */
+h2 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: #f1f5f9;
+}
+
+h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-top: 25px;
+    margin-bottom: 12px;
+    color: #cbd5e1;
+}
+
+/* BACK + ACTION BUTTONS (Dark Glass Style) */
+button {
+    padding: 9px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(148,163,184,0.2);
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.06);
+    color: #e2e8f0;
+}
+
+/* glass shine effect */
+button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 120%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.25),
+        transparent
+    );
+    transition: 0.6s ease;
+}
+
+button:hover::before {
+    left: 120%;
+}
+
+/* BACK BUTTON */
+a[href*="index"] button {
+    background: rgba(255,255,255,0.08);
+    color: #e2e8f0;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+a[href*="index"] button:hover {
+    transform: translateY(-3px);
+    background: rgba(59,130,246,0.12);
+    color: #60a5fa;
+    box-shadow: 0 12px 30px rgba(59,130,246,0.25);
+}
+
+/* ADD SKILL BUTTON */
+a[href*="add_skill"] button {
+    background: linear-gradient(135deg, #3b82f6, #1e40af);
+    color: white;
+    border: none;
+    box-shadow: 0 10px 25px rgba(59,130,246,0.35);
+}
+
+a[href*="add_skill"] button:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 18px 40px rgba(59,130,246,0.45);
+}
+
+/* EDIT BUTTON */
+a[href*="edit_skill"] button {
+    background: rgba(14,165,233,0.9);
+    color: white;
+    border: none;
+    box-shadow: 0 8px 18px rgba(14,165,233,0.3);
+}
+
+a[href*="edit_skill"] button:hover {
+    transform: translateY(-3px) scale(1.03);
+    background: rgba(2,132,199,0.95);
+    box-shadow: 0 15px 30px rgba(14,165,233,0.4);
+}
+
+/* DELETE BUTTON */
+a[href*="delete_skill"] button {
+    background: rgba(239,68,68,0.9);
+    color: white;
+    border: none;
+    box-shadow: 0 8px 18px rgba(239,68,68,0.3);
+}
+
+a[href*="delete_skill"] button:hover {
+    transform: translateY(-3px) scale(1.03);
+    background: rgba(220,38,38,0.95);
+    box-shadow: 0 15px 30px rgba(239,68,68,0.4);
+}
+
+/* INFO TEXT */
+p {
+    font-size: 14px;
+    margin: 6px 0;
+    line-height: 1.6;
+}
+
+strong {
+    color: #f1f5f9;
+}
+
+/* GLASS SECTION CARD */
+.glass-card {
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 16px;
+    border: 1px solid rgba(148,163,184,0.15);
+    padding: 18px;
+    margin-top: 20px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+    transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px rgba(59,130,246,0.15);
+}
+
+/* TABLE DESIGN (Dark Glass) */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.4);
+}
+
+/* HEADER */
+th {
+    background: rgba(255,255,255,0.04);
+    padding: 12px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #94a3b8;
+    text-align: left;
+}
+
+/* CELLS */
+td {
+    padding: 12px;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    color: #e2e8f0;
+}
+
+/* ROW HOVER */
+tr:hover td {
+    background: rgba(59,130,246,0.08);
+    transform: scale(1.01);
+    transition: 0.2s ease;
+}
+
+/* EMPTY STATE */
+td[colspan] {
+    text-align: center;
+    padding: 25px;
+    color: #94a3b8;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    table {
+        font-size: 12px;
+    }
+
+    button {
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+}
+
+
+

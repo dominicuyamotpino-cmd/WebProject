@@ -1,0 +1,251 @@
+
+:root {
+    --bg-0: #0b1220;
+    --bg-1: #0f1b2d;
+    --primary: #3b82f6;
+    --primary-dark: #1e40af;
+    --accent: #38bdf8;
+    --purple: #8b5cf6;
+    --purple-dark: #6d28d9;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --glass: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(148, 163, 184, 0.2);
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+}
+
+body.light-mode {
+    --bg-0: #f4f7f6;
+    --bg-1: #ffffff;
+    --primary: #3b82f6;
+    --primary-dark: #1e40af;
+    --accent: #38bdf8;
+    --purple: #8b5cf6;
+    --purple-dark: #6d28d9;
+    --text: #333333;
+    --muted: #555555;
+    --glass: rgba(255, 255, 255, 0.9);
+    --glass-border: rgba(0, 0, 0, 0.1);
+}
+
+/* 1. GLOBAL LAYOUT */
+* {
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+
+    background: var(--bg-0);
+    background-image:
+        radial-gradient(at 0% 0%,   rgba(139, 92, 246, 0.18) 0px, transparent 55%),
+        radial-gradient(at 100% 0%,  rgba(59, 130, 246, 0.12) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(30, 64, 175, 0.15)  0px, transparent 55%);
+
+    background-attachment: fixed;
+    color: var(--text);
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* noise overlay */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: url("https://www.transparenttextures.com/patterns/noise.png");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* 2. CONTAINER & CARD */
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.card {
+    background: var(--glass);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
+    border-radius: 24px;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+
+    padding: 30px;
+    animation: slideUpFade 0.6s ease-out;
+
+    transition: all 0.35s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(139, 92, 246, 0.3);
+    box-shadow: 0 24px 56px rgba(139, 92, 246, 0.2);
+}
+
+/* shimmer sweep */
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -140%;
+    width: 120%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(139, 92, 246, 0.06),
+        transparent
+    );
+    transform: skewX(-20deg);
+}
+
+.card:hover::before {
+    left: 140%;
+    transition: all 0.8s ease;
+}
+
+/* 3. BACK BUTTON — matches .btn-secondary */
+.back-button-container {
+    margin-bottom: 15px;
+}
+
+.back-btn {
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--text);
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+    border: 1px solid var(--glass-border);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+}
+
+.back-btn:hover {
+    transform: translateX(-4px);
+    color: var(--purple);
+    border-color: rgba(139, 92, 246, 0.4);
+    background: rgba(139, 92, 246, 0.08);
+}
+
+.back-btn:active {
+    transform: scale(0.96);
+}
+
+/* 4. TYPOGRAPHY & HEADER */
+.profile-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile-title i {
+    font-size: 20px;
+    color: var(--purple);
+    filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.4));
+}
+
+/* 5. TABLE */
+.table-responsive {
+    overflow-x: auto;
+}
+
+.skill-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.skill-table th {
+    padding: 15px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--glass-border);
+    font-weight: 700;
+}
+
+.skill-table td {
+    padding: 18px 15px;
+    font-size: 14px;
+    color: var(--text);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.07);
+}
+
+.skill-table tr {
+    transition: background 0.25s ease;
+}
+
+.skill-table tr:hover {
+    background: rgba(139, 92, 246, 0.06);
+}
+
+.skill-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* 6. STATUS BADGES */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.status-known {
+    background: rgba(16, 185, 129, 0.12);
+    color: var(--success);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.status-lacking {
+    background: rgba(245, 158, 11, 0.12);
+    color: var(--warning);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+/* 7. ANIMATIONS */
+@keyframes slideUpFade {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 8. RESPONSIVE */
+@media (max-width: 600px) {
+    .card { padding: 20px; }
+    .skill-table th,
+    .skill-table td { padding: 12px 10px; }
+}

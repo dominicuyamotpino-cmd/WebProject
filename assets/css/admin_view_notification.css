@@ -1,0 +1,236 @@
+/* AUTO-INJECTED LIGHT MODE SUPPORT V2 */
+:root {
+    --bg-0: #0b1220;
+    --bg-1: #0f1b2d;
+    --primary: #3b82f6;
+    --primary-dark: #1e40af;
+    --accent: #38bdf8;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --glass: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(148, 163, 184, 0.2);
+}
+
+body.light-mode {
+    --bg-0: #f4f7f6;
+    --bg-1: #ffffff;
+    --primary: #3b82f6;
+    --primary-dark: #1e40af;
+    --accent: #38bdf8;
+    --text: #333333;
+    --muted: #555555;
+    --glass: rgba(255, 255, 255, 0.9);
+    --glass-border: rgba(0, 0, 0, 0.1);
+    background-color: var(--bg-0) !important;
+    background-image: none !important;
+    color: var(--text) !important;
+}
+
+body.light-mode .card, body.light-mode table, body.light-mode .small-box {
+    background: var(--glass) !important;
+    border-color: var(--glass-border) !important;
+    color: var(--text) !important;
+}
+
+body.light-mode h1, body.light-mode h2, body.light-mode h3, body.light-mode h4, body.light-mode strong, body.light-mode span, body.light-mode div {
+    color: var(--text);
+}
+
+body.light-mode td, body.light-mode th {
+    color: var(--text) !important;
+    border-color: var(--glass-border) !important;
+}
+
+body.light-mode label, body.light-mode p {
+    color: var(--text) !important;
+}
+
+body.light-mode input, body.light-mode select, body.light-mode textarea {
+    background: rgba(0,0,0,0.03) !important;
+    color: var(--text) !important;
+    border-color: rgba(0,0,0,0.15) !important;
+}
+
+body.light-mode .empty-state, body.light-mode .empty-state i {
+    color: var(--muted) !important;
+}
+
+body.light-mode .reset-btn, body.light-mode .back-btn, body.light-mode .page-btn:not(.active), body.light-mode a:not(td a) button, body.light-mode button[type="button"]:not(td button) {
+    color: var(--text) !important;
+    background: rgba(0, 0, 0, 0.05) !important;
+    border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+body.light-mode .reset-btn:hover, body.light-mode .back-btn:hover, body.light-mode .page-btn:not(.active):hover, body.light-mode a:not(td a) button:hover, body.light-mode button[type="button"]:not(td button):hover {
+    background: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* GLOBAL & CONTAINER */
+body {
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #0b1220;
+    margin: 0;
+    padding: 0;
+    color: #e2e8f0;
+
+    background-image:
+        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.22), transparent 55%),
+        radial-gradient(at 100% 0%, rgba(56, 189, 248, 0.12), transparent 50%),
+        radial-gradient(at 50% 100%, rgba(30, 64, 175, 0.18), transparent 55%);
+    background-attachment: fixed;
+}
+
+.container {
+    max-width: 700px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+/* VIEW CARD (Dark Premium Glass) */
+.view-card {
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 24px;
+    padding: 40px;
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Colored Glass Hover Effect */
+.view-card:hover {
+    transform: translateY(-8px);
+    background: rgba(59, 130, 246, 0.08);
+    border-color: rgba(59, 130, 246, 0.3);
+    box-shadow: 0 30px 60px rgba(59, 130, 246, 0.2);
+}
+
+/* Header inside Card */
+.view-card h2 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #f1f5f9;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 35px;
+    margin-top: 0;
+}
+
+.view-card h2 i {
+    color: #60a5fa;
+    background: rgba(59, 130, 246, 0.15);
+    padding: 12px;
+    border-radius: 14px;
+    box-shadow: 0 10px 20px rgba(59, 130, 246, 0.25);
+    transition: transform 0.3s ease;
+}
+
+.view-card:hover h2 i {
+    transform: rotate(-10deg) scale(1.1);
+}
+
+/* INFO GROUPS (LAYOUT) */
+.info-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.info-group:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.info-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #60a5fa;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.info-value {
+    font-size: 16px;
+    font-weight: 500;
+    color: #e2e8f0;
+    line-height: 1.5;
+}
+
+/* Special styling for the message block */
+.message-text {
+    background: rgba(255, 255, 255, 0.06);
+    padding: 18px;
+    border-radius: 16px;
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    font-size: 15px;
+    color: #cbd5e1;
+}
+
+/* STATUS BADGES */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 800;
+    width: fit-content;
+}
+
+.status-read {
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.status-unread {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+/* BACK LINK */
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 30px;
+    text-decoration: none;
+    color: #94a3b8;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.back-link:hover {
+    color: #60a5fa;
+    transform: translateX(-5px);
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .container { 
+        margin: 30px auto; 
+        padding: 0 16px;
+    }
+    .view-card { 
+        padding: 28px; 
+        border-radius: 20px;
+    }
+    h2 { 
+        font-size: 23px; 
+    }
+}
+
+
+

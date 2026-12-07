@@ -1,0 +1,373 @@
+:root {
+    --bg-0: #0b1220;
+    --bg-1: #0f1b2d;
+    --primary: #3b82f6;
+    --primary-dark: #1e40af;
+    --accent: #38bdf8;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --glass: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(148, 163, 184, 0.2);
+    --border: rgba(148, 163, 184, 0.12);
+    --success: #22c55e;
+    --error: #ef4444;
+}
+
+body.light-mode {
+    --bg-0: #f4f7f6;
+    --bg-1: #ffffff;
+    --primary: #3b82f6;
+    --primary-dark: #1e40af;
+    --accent: #38bdf8;
+    --text: #333333;
+    --muted: #555555;
+    --glass: rgba(255, 255, 255, 0.9);
+    --glass-border: rgba(0, 0, 0, 0.1);
+    --border: rgba(0, 0, 0, 0.08);
+    --success: #22c55e;
+    --error: #ef4444;
+}
+
+/* 1. GLOBAL LAYOUT */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', Roboto, -apple-system, sans-serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    background-color: var(--bg-0);
+    background-image:
+        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.25) 0px, transparent 55%),
+        radial-gradient(at 100% 0%, rgba(56, 189, 248, 0.12) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(30, 64, 175, 0.18) 0px, transparent 55%);
+    background-attachment: fixed;
+    color: var(--text);
+    /* No bg/color transition: it caused a white fade on every page load. */
+}
+
+body.light-mode {
+    background-image: none;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background: var(--glass);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border-radius: 24px;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    padding: 30px;
+    margin-bottom: 25px;
+    animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: 0.3s ease;
+    color: var(--text);
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+}
+
+/* 2. HEADER */
+.header-card {
+    border-left: 8px solid var(--primary);
+}
+
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.welcome {
+    font-size: 24px;
+    font-weight: 800;
+    margin: 0;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.header-icon i {
+    font-size: 48px;
+    color: var(--primary);
+    opacity: 0.25;
+}
+
+/* 3. FILTER SYSTEM */
+.filter-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto auto;
+    gap: 12px;
+    align-items: center;
+}
+
+.filter-form input,
+.filter-form select {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.04);
+    font-size: 13px;
+    color: var(--text);
+    font-family: inherit;
+    outline: none;
+    transition: 0.25s ease;
+}
+
+.filter-form select {
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    padding-right: 40px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%233b82f6' stroke-width='2'%3E%3Cpath d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 14px;
+}
+
+.filter-form input:focus,
+.filter-form select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+    background: var(--glass);
+    transform: translateY(-1px);
+}
+
+.filter-form select option {
+    background-color: var(--bg-1);
+    color: var(--text);
+}
+
+::placeholder {
+    color: var(--muted);
+}
+
+.filter-btn {
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.25);
+}
+
+.filter-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(59, 130, 246, 0.35);
+}
+
+.reset-btn {
+    padding: 12px 18px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.reset-btn:hover {
+    background: rgba(255, 255, 255, 0.09);
+    color: var(--text);
+}
+
+/* 4. TABLE */
+.my-training-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.my-training-table th {
+    padding: 15px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--glass-border);
+    text-align: left;
+}
+
+.my-training-table td {
+    padding: 20px 15px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.07);
+    vertical-align: middle;
+    color: var(--text);
+}
+
+.my-training-table tbody tr {
+    transition: 0.25s ease;
+}
+
+.my-training-table tbody tr:hover {
+    background: rgba(59, 130, 246, 0.06);
+}
+
+/* 5. CONTENT BLOCKS */
+.program-box {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.program-name {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.provider-tag {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.details-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.details-box span {
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.details-box i {
+    width: 16px;
+    color: var(--primary);
+}
+
+/* 6. STATUS BADGES */
+.badge {
+    display: inline-flex;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-assigned {
+    background: rgba(148, 163, 184, 0.12);
+    color: var(--muted);
+}
+
+.status-enrolled {
+    background: rgba(59, 130, 246, 0.15);
+    color: #3b82f6;
+}
+
+.status-completed {
+    background: rgba(34, 197, 94, 0.12);
+    color: #16a34a;
+}
+
+.status-missed {
+    background: rgba(239, 68, 68, 0.12);
+    color: #dc2626;
+}
+
+/* 7. VIEW BUTTON */
+.view-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: rgba(59, 130, 246, 0.12);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    transition: 0.25s ease;
+}
+
+.view-btn:hover {
+    background: var(--primary);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(59, 130, 246, 0.35);
+}
+
+/* 8. EMPTY STATE */
+.empty-state {
+    text-align: center;
+    padding: 60px !important;
+    color: var(--muted);
+}
+
+.empty-state i {
+    font-size: 50px;
+    margin-bottom: 12px;
+    opacity: 0.4;
+}
+
+.browse-link {
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.browse-link:hover {
+    text-decoration: underline;
+}
+
+/* 9. RESPONSIVE */
+@media (max-width: 900px) {
+    .filter-form {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .my-training-table thead {
+        display: none;
+    }
+
+    .my-training-table tr {
+        display: block;
+        margin-bottom: 15px;
+        padding: 20px;
+        border-radius: 16px;
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+    }
+
+    .my-training-table td {
+        display: block;
+        width: 100%;
+        padding: 8px 0;
+        border: none;
+    }
+}
+
+/* 10. ANIMATION */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

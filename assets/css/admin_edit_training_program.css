@@ -1,0 +1,272 @@
+/* AUTO-INJECTED LIGHT MODE SUPPORT V2 */
+:root {
+    --bg-0: #0b1220;
+    --bg-1: #0f1b2d;
+    --primary: #3b82f6;
+    --primary-dark: #1e40af;
+    --accent: #38bdf8;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --glass: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(148, 163, 184, 0.2);
+}
+
+body.light-mode {
+    --bg-0: #f4f7f6;
+    --bg-1: #ffffff;
+    --primary: #3b82f6;
+    --primary-dark: #1e40af;
+    --accent: #38bdf8;
+    --text: #333333;
+    --muted: #555555;
+    --glass: rgba(255, 255, 255, 0.9);
+    --glass-border: rgba(0, 0, 0, 0.1);
+    background-color: var(--bg-0) !important;
+    background-image: none !important;
+    color: var(--text) !important;
+}
+
+body.light-mode .card, body.light-mode table, body.light-mode .small-box {
+    background: var(--glass) !important;
+    border-color: var(--glass-border) !important;
+    color: var(--text) !important;
+}
+
+body.light-mode h1, body.light-mode h2, body.light-mode h3, body.light-mode h4, body.light-mode strong, body.light-mode span, body.light-mode div {
+    color: var(--text);
+}
+
+body.light-mode td, body.light-mode th {
+    color: var(--text) !important;
+    border-color: var(--glass-border) !important;
+}
+
+body.light-mode label, body.light-mode p {
+    color: var(--text) !important;
+}
+
+body.light-mode input, body.light-mode select, body.light-mode textarea {
+    background: rgba(0,0,0,0.03) !important;
+    color: var(--text) !important;
+    border-color: rgba(0,0,0,0.15) !important;
+}
+
+body.light-mode .empty-state, body.light-mode .empty-state i {
+    color: var(--muted) !important;
+}
+
+body.light-mode .reset-btn, body.light-mode .back-btn, body.light-mode .page-btn:not(.active), body.light-mode a:not(td a) button, body.light-mode button[type="button"]:not(td button) {
+    color: var(--text) !important;
+    background: rgba(0, 0, 0, 0.05) !important;
+    border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+body.light-mode .reset-btn:hover, body.light-mode .back-btn:hover, body.light-mode .page-btn:not(.active):hover, body.light-mode a:not(td a) button:hover, body.light-mode button[type="button"]:not(td button):hover {
+    background: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* BASE LAYOUT */
+body {
+    font-family: "Segoe UI", sans-serif;
+    background: #0b1220;
+    margin: 0;
+    padding: 0;
+    color: #e2e8f0;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+/* GLASS CARD */
+.card {
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 18px;
+    border: 1px solid rgba(16, 185, 129, 0.15);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.45);
+    padding: 30px;
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+/* HEADER */
+h2 {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: #ecfdf5;
+}
+
+/* FORM LAYOUT */
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* FULL WIDTH ELEMENTS */
+form textarea,
+form button {
+    grid-column: span 2;
+}
+
+/* INPUT FIELDS */
+input, textarea, select {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(148,163,184,0.2);
+    background: rgba(2, 6, 23, 0.75);
+    color: #e2e8f0;
+    font-size: 14px;
+    transition: 0.25s ease;
+    outline: none;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* FOCUS EFFECT */
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #10b981;
+    box-shadow: 0 0 0 4px rgba(16,185,129,0.18);
+    background: rgba(2, 6, 23, 0.9);
+}
+
+/* BUTTONS */
+button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+/* PRIMARY BUTTON */
+button[name="update"] {
+    background: linear-gradient(135deg, #10b981, #34d399);
+    color: #06281f;
+    box-shadow: 0 10px 25px rgba(16,185,129,0.25);
+}
+
+button[name="update"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(16,185,129,0.35);
+}
+
+/* BACK LINK */
+a {
+    display: inline-block;
+    margin-bottom: 15px;
+    text-decoration: none;
+    font-weight: 600;
+    color: #38bdf8;
+    transition: 0.2s ease;
+}
+
+a:hover {
+    color: #22d3ee;
+}
+
+/* RESPONSIVE */
+
+/* --- Tablet (769px – 1023px) --- */
+@media (max-width: 1023px) {
+    .container {
+        max-width: 740px;
+        padding: 16px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    form {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+}
+
+/* --- Mobile (≤ 768px) --- */
+@media (max-width: 768px) {
+    .container {
+        margin: 28px auto;
+        padding: 14px;
+    }
+
+    h2 {
+        font-size: 20px;
+        margin-bottom: 14px;
+    }
+
+    .card {
+        padding: 20px;
+        border-radius: 14px;
+        transform: none !important;
+    }
+
+    .card:hover {
+        transform: none;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    form {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    form textarea,
+    form button {
+        grid-column: span 1;
+    }
+
+    input,
+    textarea,
+    select {
+        font-size: 16px;
+        padding: 13px 14px;
+    }
+
+    button[name="update"] {
+        width: 100%;
+        padding: 14px 18px;
+        font-size: 15px;
+        transform: none !important;
+    }
+
+    button[name="update"]:hover {
+        transform: none;
+        box-shadow: 0 10px 25px rgba(16,185,129,0.25);
+    }
+}
+
+/* --- Small Mobile (≤ 400px) --- */
+@media (max-width: 400px) {
+    .container {
+        padding: 10px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+}
+
+
+

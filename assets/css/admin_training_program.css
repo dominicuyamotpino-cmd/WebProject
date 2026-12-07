@@ -1,0 +1,598 @@
+/* AUTO-INJECTED LIGHT MODE SUPPORT V2 */
+:root {
+    --bg-0: #0b1220;
+    --bg-1: #0f1b2d;
+    --primary: #3b82f6;
+    --primary-dark: #1e40af;
+    --accent: #38bdf8;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --glass: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(148, 163, 184, 0.2);
+}
+
+body.light-mode {
+    --bg-0: #f4f7f6;
+    --bg-1: #ffffff;
+    --primary: #3b82f6;
+    --primary-dark: #1e40af;
+    --accent: #38bdf8;
+    --text: #333333;
+    --muted: #555555;
+    --glass: rgba(255, 255, 255, 0.9);
+    --glass-border: rgba(0, 0, 0, 0.1);
+    background-color: var(--bg-0) !important;
+    background-image: none !important;
+    color: var(--text) !important;
+}
+
+body.light-mode .card, body.light-mode table, body.light-mode .small-box {
+    background: var(--glass) !important;
+    border-color: var(--glass-border) !important;
+    color: var(--text) !important;
+}
+
+body.light-mode h1, body.light-mode h2, body.light-mode h3, body.light-mode h4, body.light-mode strong, body.light-mode span, body.light-mode div {
+    color: var(--text);
+}
+
+body.light-mode td, body.light-mode th {
+    color: var(--text) !important;
+    border-color: var(--glass-border) !important;
+}
+
+body.light-mode label, body.light-mode p {
+    color: var(--text) !important;
+}
+
+body.light-mode input, body.light-mode select, body.light-mode textarea {
+    background: rgba(0,0,0,0.03) !important;
+    color: var(--text) !important;
+    border-color: rgba(0,0,0,0.15) !important;
+}
+
+body.light-mode .empty-state, body.light-mode .empty-state i {
+    color: var(--muted) !important;
+}
+
+body.light-mode .reset-btn, body.light-mode .back-btn, body.light-mode .page-btn:not(.active), body.light-mode a:not(td a) button, body.light-mode button[type="button"]:not(td button) {
+    color: var(--text) !important;
+    background: rgba(0, 0, 0, 0.05) !important;
+    border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+body.light-mode .reset-btn:hover, body.light-mode .back-btn:hover, body.light-mode .page-btn:not(.active):hover, body.light-mode a:not(td a) button:hover, body.light-mode button[type="button"]:not(td button):hover {
+    background: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* BASE RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background: #0b1220;
+    color: #e2e8f0;
+
+    background-image:
+        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.22), transparent 55%),
+        radial-gradient(at 100% 0%, rgba(56, 189, 248, 0.12), transparent 50%),
+        radial-gradient(at 50% 100%, rgba(30, 64, 175, 0.18), transparent 55%);
+    background-attachment: fixed;
+}
+
+/* PAGE CONTAINER */
+.container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* HEADER */
+h2 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    color: #f1f5f9;
+}
+
+/* BUTTONS (GLOBAL) */
+button {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+
+    font-weight: 600;
+    font-size: 13px;
+
+    background: linear-gradient(135deg, #3b82f6, #1e40af);
+    color: #fff;
+
+    transition: all 0.25s ease;
+    margin: 4px;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #2563eb, #1e3a8a);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(59, 130, 246, 0.35);
+}
+
+/* back/reset style buttons */
+a button {
+    background: rgba(255,255,255,0.08);
+    color: #e2e8f0;
+    border: 1px solid rgba(148,163,184,0.2);
+}
+
+a button:hover {
+    background: rgba(59,130,246,0.15);
+    color: #60a5fa;
+    border-color: rgba(59,130,246,0.3);
+}
+
+/* FILTER FORM (Dark Glass) */
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding: 15px;
+    margin: 20px 0;
+
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(148,163,184,0.15);
+    border-radius: 14px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+/* inputs */
+form input,
+form select {
+    padding: 10px 12px;
+    border-radius: 10px;
+
+    border: 1px solid rgba(148,163,184,0.25);
+    background: rgba(255,255,255,0.05);
+    color: #e2e8f0;
+    font-size: 13px;
+
+    transition: all 0.25s ease;
+}
+
+/* focus */
+form input:focus,
+form select:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 4px rgba(59,130,246,0.2);
+    background: rgba(255,255,255,0.08);
+}
+
+/* hover */
+form input:hover,
+form select:hover {
+    border-color: #64748b;
+}
+
+/* TABLE CARD (Dark Glass) */
+table {
+    width: 100%;
+    border-collapse: collapse;
+
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(16px);
+    border-radius: 16px;
+    overflow: hidden;
+
+    box-shadow: 0 12px 35px rgba(0,0,0,0.4);
+}
+
+/* HEADER */
+th {
+    text-align: left;
+    padding: 14px;
+
+    background: rgba(255,255,255,0.04);
+    color: #94a3b8;
+
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ROW */
+td {
+    padding: 14px;
+    font-size: 13px;
+    color: #e2e8f0;
+
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+/* ROW HOVER EFFECT */
+tr {
+    transition: all 0.25s ease;
+}
+
+tr:hover {
+    background: rgba(59,130,246,0.08);
+    transform: scale(1.01);
+}
+
+/* ACTION BUTTONS INSIDE TABLE */
+td a button {
+    padding: 6px 10px;
+    font-size: 12px;
+    border-radius: 8px;
+}
+
+/* EDIT */
+td a:nth-child(1) button {
+    background: rgba(59,130,246,0.12);
+    color: #60a5fa;
+}
+
+/* ============================= */
+/* CUSTOM SELECT DROPDOWN */
+/* ============================= */
+form select {
+    padding: 10px 40px 10px 12px;
+    border-radius: 10px;
+
+    border: 1px solid rgba(59,130,246,0.25);
+    background: rgba(15, 23, 42, 0.85);
+    color: #e2e8f0;
+    font-size: 13px;
+
+    transition: all 0.3s ease;
+    cursor: pointer;
+
+    /* Custom arrow */
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: 
+        linear-gradient(135deg, transparent 50%, #3b82f6 50%),
+        linear-gradient(225deg, #3b82f6 50%, transparent 50%),
+        linear-gradient(to right, rgba(59,130,246,0.2), rgba(59,130,246,0.2));
+    background-repeat: no-repeat;
+    background-position:
+        calc(100% - 16px) calc(50% + 2px),
+        calc(100% - 11px) calc(50% + 2px),
+        calc(100% - 36px) 0;
+    background-size:
+        5px 5px,
+        5px 5px,
+        1px 100%;
+
+    /* Glow border */
+    box-shadow: 
+        0 0 0 1px rgba(59,130,246,0.1),
+        inset 0 1px 0 rgba(255,255,255,0.05);
+
+    position: relative;
+    overflow: hidden;
+}
+
+form select:hover {
+    border-color: #3b82f6;
+    background-color: rgba(15, 23, 42, 0.95);
+    box-shadow: 
+        0 0 0 1px rgba(59,130,246,0.3),
+        0 0 18px rgba(59,130,246,0.2),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+form select:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 
+        0 0 0 3px rgba(59,130,246,0.25),
+        0 0 25px rgba(59,130,246,0.2),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+    background-color: rgba(15, 23, 42, 0.98);
+    color: #fff;
+}
+
+/* Dropdown options */
+form select option {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 12px;
+    font-size: 13px;
+}
+
+form select option:hover,
+form select option:checked {
+    background: linear-gradient(135deg, #1e3a8a, #1e40af);
+    color: #fff;
+}
+
+/* Shine sweep wrapper trick */
+.select-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.select-wrapper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        to right,
+        transparent,
+        rgba(59,130,246,0.18),
+        transparent
+    );
+    transform: skewX(-20deg);
+    transition: 0.7s ease;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.select-wrapper:hover::before {
+    left: 150%;
+}
+
+.select-wrapper select {
+    width: 100%;
+}
+
+td a:nth-child(1) button:hover {
+    background: #3b82f6;
+    color: #fff;
+}
+
+/* DELETE */
+td a:nth-child(2) button {
+    background: rgba(239,68,68,0.12);
+    color: #f87171;
+}
+
+td a:nth-child(2) button:hover {
+    background: #ef4444;
+    color: #fff;
+}
+
+/* ASSIGN */
+td a:nth-child(3) button {
+    background: rgba(16,185,129,0.12);
+    color: #34d399;
+}
+
+td a:nth-child(3) button:hover {
+    background: #10b981;
+    color: #fff;
+}
+/* ============================= */
+/* DROPDOWN OPTIONS STYLING */
+/* ============================= */
+form select option {
+    background: #0f172a;
+    color: #94a3b8;
+    padding: 12px 16px;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(59,130,246,0.08);
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+form select option:first-child {
+    color: #64748b;
+    font-style: italic;
+}
+
+form select option:hover {
+    background: linear-gradient(135deg, #1e3a8a, #1e40af) !important;
+    color: #ffffff !important;
+    padding-left: 20px;
+    letter-spacing: 0.3px;
+}
+
+form select option:checked,
+form select option:focus {
+    background: linear-gradient(135deg, #1d4ed8, #2563eb) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    box-shadow: inset 0 0 12px rgba(59,130,246,0.3);
+}
+
+form select optgroup {
+    background: #0f172a;
+    color: #3b82f6;
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 8px 12px;
+}
+
+form select optgroup option {
+    padding-left: 20px;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: normal;
+    color: #cbd5e1;
+}
+
+/* Scrollbar inside dropdown */
+form select::-webkit-scrollbar {
+    width: 6px;
+}
+
+form select::-webkit-scrollbar-track {
+    background: #0f172a;
+}
+
+form select::-webkit-scrollbar-thumb {
+    background: rgba(59,130,246,0.4);
+    border-radius: 10px;
+}
+
+form select::-webkit-scrollbar-thumb:hover {
+    background: rgba(59,130,246,0.7);
+}
+
+/* EMPTY STATE */
+td[colspan] {
+    text-align: center;
+    padding: 30px;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+/* ============================= */
+/* RESPONSIVE IMPROVEMENTS FINAL */
+/* ============================= */
+
+/* TABLE WRAPPER (prevents overflow breaking layout) */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 16px;
+}
+
+/* smooth scroll for mobile */
+.table-wrapper::-webkit-scrollbar {
+    height: 6px;
+}
+.table-wrapper::-webkit-scrollbar-thumb {
+    background: rgba(148,163,184,0.3);
+    border-radius: 10px;
+}
+
+/* ============================= */
+/* TABLE BEHAVIOR */
+/* ============================= */
+table {
+    min-width: 700px; /* ensures structure stays intact */
+}
+
+/* ============================= */
+/* TABLET (≤768px) */
+/* ============================= */
+@media (max-width: 768px) {
+
+    .container {
+        padding: 0 16px;
+        margin: 24px auto;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    form {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    form input,
+    form select,
+    form button {
+        width: 100%;
+        font-size: 16px; /* prevents mobile zoom */
+    }
+
+    button {
+        padding: 12px;
+    }
+
+    /* reduce motion slightly */
+    tr:hover {
+        transform: scale(1.005);
+    }
+}
+
+/* ============================= */
+/* MOBILE (≤480px) */
+/* ============================= */
+@media (max-width: 480px) {
+
+    .container {
+        padding: 0 12px;
+        margin: 20px auto;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    th, td {
+        padding: 12px 10px;
+        font-size: 13px;
+    }
+
+    button {
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    /* action buttons stack nicely */
+    td a {
+        display: inline-block;
+        margin-bottom: 4px;
+    }
+
+    td a button {
+        width: 100%;
+    }
+}
+
+/* ============================= */
+/* SMALL DEVICES (≤360px) */
+/* ============================= */
+@media (max-width: 360px) {
+
+    .container {
+        padding: 0 8px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    th, td {
+        font-size: 12px;
+        padding: 10px 8px;
+    }
+
+    button {
+        font-size: 13px;
+        padding: 10px;
+    }
+}
+
+/* ============================= */
+/* TOUCH DEVICE OPTIMIZATION */
+/* ============================= */
+@media (hover: none) {
+
+    tr:hover {
+        transform: none;
+        background: rgba(59,130,246,0.06);
+    }
+
+    button:hover,
+    a button:hover {
+        transform: none;
+        box-shadow: none;
+    }
+}
+
+
+

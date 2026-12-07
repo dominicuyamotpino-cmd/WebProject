@@ -1,0 +1,321 @@
+/* AUTO-INJECTED LIGHT MODE SUPPORT V2 */
+:root {
+    --bg-0: #0b1220;
+    --bg-1: #0f1b2d;
+    --primary: #3b82f6;
+    --primary-dark: #1e40af;
+    --accent: #38bdf8;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --glass: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(148, 163, 184, 0.2);
+}
+
+body.light-mode {
+    --bg-0: #f4f7f6;
+    --bg-1: #ffffff;
+    --primary: #3b82f6;
+    --primary-dark: #1e40af;
+    --accent: #38bdf8;
+    --text: #333333;
+    --muted: #555555;
+    --glass: rgba(255, 255, 255, 0.9);
+    --glass-border: rgba(0, 0, 0, 0.1);
+    background-color: var(--bg-0) !important;
+    background-image: none !important;
+    color: var(--text) !important;
+}
+
+body.light-mode .card, body.light-mode table, body.light-mode .small-box {
+    background: var(--glass) !important;
+    border-color: var(--glass-border) !important;
+    color: var(--text) !important;
+}
+
+body.light-mode h1, body.light-mode h2, body.light-mode h3, body.light-mode h4, body.light-mode strong, body.light-mode span, body.light-mode div {
+    color: var(--text);
+}
+
+body.light-mode td, body.light-mode th {
+    color: var(--text) !important;
+    border-color: var(--glass-border) !important;
+}
+
+body.light-mode label, body.light-mode p {
+    color: var(--text) !important;
+}
+
+body.light-mode input, body.light-mode select, body.light-mode textarea {
+    background: rgba(0,0,0,0.03) !important;
+    color: var(--text) !important;
+    border-color: rgba(0,0,0,0.15) !important;
+}
+
+body.light-mode .empty-state, body.light-mode .empty-state i {
+    color: var(--muted) !important;
+}
+
+body.light-mode .reset-btn, body.light-mode .back-btn, body.light-mode .page-btn:not(.active), body.light-mode a:not(td a) button, body.light-mode button[type="button"]:not(td button) {
+    color: var(--text) !important;
+    background: rgba(0, 0, 0, 0.05) !important;
+    border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+body.light-mode .reset-btn:hover, body.light-mode .back-btn:hover, body.light-mode .page-btn:not(.active):hover, body.light-mode a:not(td a) button:hover, body.light-mode button[type="button"]:not(td button):hover {
+    background: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* GLOBAL BASE - DARK BLUE DASHBOARD */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background-color: #0b1220;
+    background-image:
+        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.22), transparent 55%),
+        radial-gradient(at 100% 0%, rgba(56, 189, 248, 0.12), transparent 50%),
+        radial-gradient(at 50% 100%, rgba(30, 64, 175, 0.18), transparent 55%);
+    color: #e2e8f0;
+}
+
+/* PAGE CONTAINER */
+.container {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+/* TITLE */
+h2 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: #f1f5f9;
+}
+
+/* BUTTONS (TOP NAV) - Blue Theme */
+a button {
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    margin-right: 8px;
+    margin-bottom: 15px;
+
+    background: rgba(59, 130, 246, 0.1);
+    color: #60a5fa;
+    transition: all 0.25s ease;
+}
+
+/* hover */
+a button:hover {
+    background: linear-gradient(135deg, #3b82f6, #1e40af);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+}
+
+/* active */
+a button:active {
+    transform: scale(0.97);
+}
+
+/* GLASS TABLE CONTAINER - Dark Theme */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(16px);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.4);
+}
+
+/* TABLE HEADER */
+th {
+    background: rgba(255,255,255,0.03);
+    padding: 16px 14px;
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #94a3b8;
+}
+
+/* TABLE ROWS */
+td {
+    padding: 16px 14px;
+    font-size: 14px;
+    color: #e2e8f0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+/* hover effect */
+tr {
+    transition: all 0.25s ease;
+}
+
+tr:hover {
+    background: rgba(59,130,246,0.08);
+    transform: scale(1.01);
+}
+
+/* ACTION BUTTONS (EDIT / DELETE) */
+td a {
+    text-decoration: none;
+}
+
+td a button {
+    padding: 6px 12px;
+    font-size: 12px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* EDIT BUTTON */
+td a[href*="edit"] button {
+    background: rgba(16, 185, 129, 0.12);
+    color: #34d399;
+}
+
+td a[href*="edit"] button:hover {
+    background: #10b981;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* DELETE BUTTON */
+td a[href*="delete"] button {
+    background: rgba(239, 68, 68, 0.12);
+    color: #f87171;
+}
+
+td a[href*="delete"] button:hover {
+    background: #ef4444;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* EMPTY STATE */
+td[colspan] {
+    text-align: center;
+    padding: 40px;
+    color: #94a3b8;
+    font-style: italic;
+}
+
+/* RESPONSIVE (Preserved + Enhanced) */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .container {
+        max-width: 100%;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+    h2 { font-size: 24px; }
+    th, td { padding: 14px 12px; }
+}
+
+/* Mobile - Card Layout */
+@media (max-width: 768px) {
+    .container {
+        margin: 25px auto;
+        padding: 0 14px;
+    }
+
+    h2 {
+        font-size: 22px;
+        margin-bottom: 16px;
+    }
+
+    /* Top buttons */
+    a button {
+        display: block;
+        width: 100%;
+        padding: 14px 16px;
+        font-size: 14.5px;
+        margin-right: 0;
+        margin-bottom: 12px;
+        text-align: center;
+    }
+
+    /* Card Layout */
+    table, thead, tbody, th, td, tr {
+        display: block;
+        width: 100%;
+    }
+
+    thead tr { display: none; }
+
+    tbody tr {
+        margin-bottom: 16px;
+        background: rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(14px);
+        border-radius: 16px;
+        padding: 16px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+        border: 1px solid rgba(255,255,255,0.08);
+        transform: none !important;
+    }
+
+    tbody tr:hover {
+        transform: none;
+        background: rgba(59, 130, 246, 0.1);
+    }
+
+    td {
+        border: none;
+        padding: 10px 6px;
+        font-size: 14.2px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    td::before {
+        content: attr(data-label);
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: #94a3b8;
+        flex-shrink: 0;
+        width: 38%;
+    }
+
+    td:last-child {
+        justify-content: flex-end;
+        padding-top: 14px;
+        margin-top: 8px;
+        border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    td:last-child::before { display: none; }
+
+    td a button {
+        padding: 10px 16px;
+        font-size: 13.5px;
+        min-width: 88px;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+    tbody tr { padding: 14px; }
+    td { font-size: 13.8px; }
+    td::before { width: 42%; }
+}
+
+
+

@@ -1,0 +1,517 @@
+/* AUTO-INJECTED LIGHT MODE SUPPORT V2 */
+:root {
+    --bg-0: #0b1220;
+    --bg-1: #0f1b2d;
+    --primary: #3b82f6;
+    --primary-dark: #1e40af;
+    --accent: #38bdf8;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --glass: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(148, 163, 184, 0.2);
+}
+
+body.light-mode {
+    --bg-0: #f4f7f6;
+    --bg-1: #ffffff;
+    --primary: #3b82f6;
+    --primary-dark: #1e40af;
+    --accent: #38bdf8;
+    --text: #333333;
+    --muted: #555555;
+    --glass: rgba(255, 255, 255, 0.9);
+    --glass-border: rgba(0, 0, 0, 0.1);
+    background-color: var(--bg-0) !important;
+    background-image: none !important;
+    color: var(--text) !important;
+}
+
+body.light-mode .card, body.light-mode table, body.light-mode .small-box {
+    background: var(--glass) !important;
+    border-color: var(--glass-border) !important;
+    color: var(--text) !important;
+}
+
+body.light-mode h1, body.light-mode h2, body.light-mode h3, body.light-mode h4, body.light-mode strong, body.light-mode span, body.light-mode div {
+    color: var(--text);
+}
+
+body.light-mode td, body.light-mode th {
+    color: var(--text) !important;
+    border-color: var(--glass-border) !important;
+}
+
+body.light-mode label, body.light-mode p {
+    color: var(--text) !important;
+}
+
+body.light-mode input, body.light-mode select, body.light-mode textarea {
+    background: rgba(0,0,0,0.03) !important;
+    color: var(--text) !important;
+    border-color: rgba(0,0,0,0.15) !important;
+}
+
+body.light-mode .empty-state, body.light-mode .empty-state i {
+    color: var(--muted) !important;
+}
+
+body.light-mode .reset-btn, body.light-mode .back-btn, body.light-mode .page-btn:not(.active), body.light-mode a:not(td a) button, body.light-mode button[type="button"]:not(td button) {
+    color: var(--text) !important;
+    background: rgba(0, 0, 0, 0.05) !important;
+    border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+body.light-mode .reset-btn:hover, body.light-mode .back-btn:hover, body.light-mode .page-btn:not(.active):hover, body.light-mode a:not(td a) button:hover, body.light-mode button[type="button"]:not(td button):hover {
+    background: rgba(0, 0, 0, 0.1) !important;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background: #0f172a;
+    color: #e2e8f0;
+    line-height: 1.5;
+}
+
+/* PAGE CONTAINER */
+.container {
+    max-width: 720px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+/* GLASS CARD UI */
+.card {
+    background: rgba(16, 24, 39, 0.7);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border-radius: 18px;
+    border: 1px solid rgba(16, 185, 129, 0.18);
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+
+    padding: 30px;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6);
+}
+
+/* HEADINGS */
+h2 {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: #ecfdf5;
+}
+
+/* FORM LAYOUT */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* INPUT SYSTEM */
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 12px 14px;
+
+    border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+
+    background: rgba(2, 6, 23, 0.75);
+    color: #e2e8f0;
+    font-size: 14px;
+
+    transition: all 0.25s ease;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* FOCUS STATE */
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #10b981;
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
+    transform: scale(1.01);
+    background: rgba(2, 6, 23, 0.9);
+}
+
+/* HOVER STATE */
+input:hover,
+textarea:hover,
+select:hover {
+    border-color: rgba(16, 185, 129, 0.5);
+}
+
+/* BUTTON SYSTEM */
+.button-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+/* PRIMARY BUTTON (SAVE / UPDATE) */
+button[name="submit"],
+button[name="update"],
+.btn-primary {
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: none;
+
+    font-weight: 700;
+    font-size: 14px;
+
+    cursor: pointer;
+    color: #06281f;
+
+    background: linear-gradient(135deg, #10b981, #34d399);
+    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.25);
+
+    transition: all 0.25s ease;
+}
+
+button[name="submit"]:hover,
+button[name="update"]:hover,
+.btn-primary:hover {
+    background: linear-gradient(135deg, #34d399, #10b981);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(16, 185, 129, 0.35);
+}
+
+/* CANCEL BUTTON */
+.btn-cancel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 18px;
+    border-radius: 12px;
+
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+
+    color: #cbd5e1;
+    background: rgba(148, 163, 184, 0.12);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+
+    backdrop-filter: blur(10px);
+
+    transition: all 0.25s ease;
+}
+
+.btn-cancel:hover {
+    background: rgba(16, 185, 129, 0.15);
+    color: #ecfdf5;
+
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+}
+
+/* ACTIVE STATES */
+button:active,
+.btn-cancel:active {
+    transform: scale(0.97);
+}
+
+/* SMALL UX POLISH */
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+
+/* TABLET */
+@media (max-width: 900px) {
+
+    .container {
+        max-width: 92%;
+        margin: 40px auto;
+        padding: 0 16px;
+    }
+
+    .card {
+        padding: 26px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    input,
+    textarea,
+    select {
+        font-size: 13.5px;
+    }
+
+    button[name="submit"],
+    button[name="update"],
+    .btn-primary,
+    .btn-cancel {
+        font-size: 13.5px;
+        padding: 11px 16px;
+    }
+}
+
+/* MOBILE CORE */
+@media (max-width: 600px) {
+
+    .container {
+        margin: 25px auto;
+        padding: 0 14px;
+    }
+
+    .card {
+        padding: 18px;
+        border-radius: 16px;
+    }
+
+    h2 {
+        font-size: 20px;
+        text-align: center;
+    }
+
+    form {
+        gap: 14px;
+    }
+
+    input,
+    textarea,
+    select {
+        font-size: 13px;
+        padding: 11px 12px;
+    }
+
+    textarea {
+        min-height: 110px;
+    }
+
+    /* BUTTON STACKING */
+    .button-group {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .button-group button,
+    .btn-cancel {
+        width: 100%;
+        text-align: center;
+    }
+
+    button[name="submit"],
+    button[name="update"],
+    .btn-primary {
+        padding: 12px;
+    }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 480px) {
+
+    .card {
+        padding: 16px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    input,
+    textarea,
+    select {
+        font-size: 12.5px;
+        padding: 10px 11px;
+    }
+
+    .btn-cancel,
+    button[name="submit"],
+    button[name="update"],
+    .btn-primary {
+        font-size: 13px;
+    }
+}
+
+/* RESPONSIVE */
+
+/* --- Tablet (601px – 1023px) --- */
+@media (max-width: 1023px) {
+    .container {
+        max-width: 92%;
+        margin: 40px auto;
+        padding: 0 16px;
+    }
+
+    .card {
+        padding: 26px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    input,
+    textarea,
+    select {
+        font-size: 14px; /* Never go below 16px on mobile — fixed below */
+    }
+
+    button[name="submit"],
+    button[name="update"],
+    .btn-primary,
+    .btn-cancel {
+        font-size: 13.5px;
+        padding: 11px 16px;
+    }
+}
+
+/* --- Mobile (≤ 600px) --- */
+@media (max-width: 600px) {
+    .container {
+        margin: 25px auto;
+        padding: 0 14px;
+    }
+
+    .card {
+        padding: 18px;
+        border-radius: 16px;
+
+        /* Kill hover lift — fires on first tap on touch screens */
+        transform: none !important;
+    }
+
+    .card:hover {
+        transform: none;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+    }
+
+    h2 {
+        font-size: 20px;
+        text-align: center;
+    }
+
+    form {
+        gap: 14px;
+    }
+
+    input,
+    textarea,
+    select {
+        font-size: 16px;    /* Prevents iOS auto-zoom on focus — was 13px, which triggers zoom */
+        padding: 13px 12px; /* ≥ 44px touch target */
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+        transform: none;    /* Scale glitches on mobile */
+    }
+
+    input:hover,
+    textarea:hover,
+    select:hover {
+        border-color: rgba(0, 0, 0, 0.08); /* Suppress hover flicker on touch */
+    }
+
+    textarea {
+        min-height: 110px;
+    }
+
+    /* Stack button group vertically */
+    .button-group {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 16px;
+    }
+
+    .button-group button,
+    .btn-cancel {
+        width: 100%;
+        text-align: center;
+    }
+
+    button[name="submit"],
+    button[name="update"],
+    .btn-primary {
+        padding: 14px;      /* ≥ 44px touch target */
+    }
+
+    /* Suppress hover lifts on touch */
+    button[name="submit"]:hover,
+    button[name="update"]:hover,
+    .btn-primary:hover,
+    .btn-cancel:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .btn-primary:hover {
+        box-shadow: 0 10px 25px rgba(99, 102, 241, 0.25); /* Keep subtle glow */
+    }
+}
+
+/* --- Small Mobile (≤ 480px) --- */
+@media (max-width: 480px) {
+    .card {
+        padding: 16px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    /* font-size stays at 16px — do NOT reduce below this on any mobile breakpoint */
+    input,
+    textarea,
+    select {
+        padding: 12px 11px;
+    }
+
+    .btn-cancel,
+    button[name="submit"],
+    button[name="update"],
+    .btn-primary {
+        font-size: 14px;
+    }
+}
+
+/* --- Very Small (≤ 360px) --- */
+@media (max-width: 360px) {
+    .container {
+        padding: 0 10px;
+    }
+
+    .card {
+        padding: 14px;
+    }
+
+    h2 {
+        font-size: 16px;
+    }
+
+    .button-group {
+        gap: 8px;
+    }
+}
+
+
+

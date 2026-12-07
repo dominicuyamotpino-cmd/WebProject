@@ -1,0 +1,359 @@
+/* 0. DESIGN SYSTEM (GLOBAL TOKENS) */
+:root {
+    --bg-0: #0b1220;
+    --bg-1: #0f1b2d;
+    --primary: #3b82f6;
+    --primary-dark: #1e40af;
+    --accent: #38bdf8;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --glass: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(148, 163, 184, 0.2);
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+}
+
+body.light-mode {
+    --bg-0: #f4f7f6;
+    --bg-1: #ffffff;
+    --primary: #3b82f6;
+    --primary-dark: #1e40af;
+    --accent: #38bdf8;
+    --text: #333333;
+    --muted: #555555;
+    --glass: rgba(255, 255, 255, 0.9);
+    --glass-border: rgba(0, 0, 0, 0.1);
+}
+
+/* 1. GLOBAL BASE */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Roboto, sans-serif;
+    background: var(--bg-0);
+    color: var(--text);
+}
+
+/* 2. CONTAINER */
+.container {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* 3. HEADER CARD */
+.header-card {
+    background: var(--glass);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    padding: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: all 0.3s ease;
+}
+
+.header-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(59, 130, 246, 0.4);
+}
+
+.notification-icon-main {
+    font-size: 34px;
+    color: var(--primary);
+    padding: 14px;
+    border-radius: 14px;
+    background: rgba(59, 130, 246, 0.12);
+    transition: all 0.3s ease;
+}
+
+.header-card:hover .notification-icon-main {
+    transform: rotate(-6deg) scale(1.05);
+    background: rgba(59, 130, 246, 0.18);
+}
+
+/* 4. BADGE (UNREAD COUNT) */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--danger);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 999px;
+    animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+/* 5. NOTIFICATION CARD */
+.card {
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 18px;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    padding: 18px;
+    margin-bottom: 14px;
+    transition: all 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(59, 130, 246, 0.3);
+}
+
+/* 6. NOTIFICATION ITEM + UNREAD STYLES */
+.notif-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 10px;
+    border-radius: 14px;
+    transition: all 0.25s ease;
+    position: relative;
+}
+
+.notif-item:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+/* Unread State */
+.notif-item.unread {
+    border-left: 4px solid var(--primary);
+    background: rgba(59, 130, 246, 0.08);
+}
+
+/* Unread Badge (NEW) */
+.unread-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: var(--danger);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(239, 68, 68, 0.3);
+    animation: unreadPulse 2s infinite;
+}
+
+@keyframes unreadPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+@keyframes notifFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Unread Dot */
+.unread-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--danger);
+    border-radius: 50%;
+    margin-left: 6px;
+    animation: pulse 1.8s infinite;
+}
+
+/* 7. ICON & CONTENT */
+.notif-icon {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    font-size: 18px;
+    transition: all 0.25s ease;
+}
+
+.notif-item:hover .notif-icon {
+    transform: scale(1.08);
+}
+
+.notif-content {
+    flex: 1;
+}
+
+.notif-message {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.5;
+}
+
+/* 8. META INFO */
+.notif-meta {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+}
+
+.notif-type {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 8px;
+}
+
+.notif-date {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* 9. ACTION BUTTONS */
+.notif-actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.view-btn {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--primary);
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    transition: all 0.25s ease;
+}
+
+.view-btn:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.delete-btn {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    color: var(--danger);
+    background: rgba(239, 68, 68, 0.12);
+    transition: all 0.25s ease;
+}
+
+.delete-btn:hover {
+    background: var(--danger);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* 10. COLOR VARIANTS */
+.notif-blue .notif-icon {
+    background: rgba(59, 130, 246, 0.12);
+    color: var(--primary);
+}
+
+.notif-purple .notif-icon {
+    background: rgba(139, 92, 246, 0.12);
+    color: #8b5cf6;
+}
+
+.notif-orange .notif-icon {
+    background: rgba(245, 158, 11, 0.12);
+    color: var(--warning);
+}
+
+.notif-default .notif-icon {
+    background: rgba(148, 163, 184, 0.12);
+    color: var(--muted);
+}
+
+.notif-blue .notif-type {
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--primary);
+}
+
+.notif-purple .notif-type {
+    background: rgba(139, 92, 246, 0.1);
+    color: #8b5cf6;
+}
+
+.notif-orange .notif-type {
+    background: rgba(245, 158, 11, 0.1);
+    color: var(--warning);
+}
+
+.notif-default .notif-type {
+    background: rgba(148, 163, 184, 0.1);
+    color: var(--muted);
+}
+
+/* 11. EMPTY STATE */
+.empty-state {
+    text-align: center;
+    padding: 50px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* 12. RESPONSIVE */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+
+    .notif-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .notif-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .view-btn,
+    .delete-btn {
+        width: 100%;
+        text-align: center;
+    }
+}

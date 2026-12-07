@@ -1,0 +1,324 @@
+/* AUTO-INJECTED LIGHT MODE SUPPORT V2 */
+:root {
+    --bg-0: #0b1220;
+    --bg-1: #0f1b2d;
+    --primary: #3b82f6;
+    --primary-dark: #1e40af;
+    --accent: #38bdf8;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --glass: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(148, 163, 184, 0.2);
+}
+
+body.light-mode {
+    --bg-0: #f4f7f6;
+    --bg-1: #ffffff;
+    --primary: #3b82f6;
+    --primary-dark: #1e40af;
+    --accent: #38bdf8;
+    --text: #333333;
+    --muted: #555555;
+    --glass: rgba(255, 255, 255, 0.9);
+    --glass-border: rgba(0, 0, 0, 0.1);
+    background-color: var(--bg-0) !important;
+    background-image: none !important;
+    color: var(--text) !important;
+}
+
+body.light-mode .card, body.light-mode table, body.light-mode .small-box {
+    background: var(--glass) !important;
+    border-color: var(--glass-border) !important;
+    color: var(--text) !important;
+}
+
+body.light-mode h1, body.light-mode h2, body.light-mode h3, body.light-mode h4, body.light-mode strong, body.light-mode span, body.light-mode div {
+    color: var(--text);
+}
+
+body.light-mode td, body.light-mode th {
+    color: var(--text) !important;
+    border-color: var(--glass-border) !important;
+}
+
+body.light-mode label, body.light-mode p {
+    color: var(--text) !important;
+}
+
+body.light-mode input, body.light-mode select, body.light-mode textarea {
+    background: rgba(0,0,0,0.03) !important;
+    color: var(--text) !important;
+    border-color: rgba(0,0,0,0.15) !important;
+}
+
+body.light-mode .empty-state, body.light-mode .empty-state i {
+    color: var(--muted) !important;
+}
+
+body.light-mode .reset-btn, body.light-mode .back-btn, body.light-mode .page-btn:not(.active), body.light-mode a:not(td a) button, body.light-mode button[type="button"]:not(td button), body.light-mode a.view-btn {
+    color: var(--text) !important;
+    background: rgba(0, 0, 0, 0.05) !important;
+    border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+body.light-mode .reset-btn:hover, body.light-mode .back-btn:hover, body.light-mode .page-btn:not(.active):hover, body.light-mode a:not(td a) button:hover, body.light-mode button[type="button"]:not(td button):hover, body.light-mode a.view-btn:hover {
+    background: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* GLOBAL */
+body {
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #0b1220;
+    color: #e2e8f0;
+
+    background-image:
+        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.22), transparent 55%),
+        radial-gradient(at 100% 0%, rgba(56, 189, 248, 0.12), transparent 50%),
+        radial-gradient(at 50% 100%, rgba(30, 64, 175, 0.18), transparent 55%);
+    background-attachment: fixed;
+}
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* HEADER & TOP ACTIONS */
+.header-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+    padding: 10px 0;
+}
+
+.notification-icon-main {
+    font-size: 32px;
+    color: #60a5fa;
+    background: rgba(59, 130, 246, 0.15);
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(59, 130, 246, 0.25);
+}
+
+.header-card h2 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 800;
+    color: #f1f5f9;
+}
+
+.header-card small {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background: rgba(59, 130, 246, 0.15);
+    margin: 25px 0;
+}
+
+/* BUTTONS */
+.view-btn, .delete-btn {
+    text-decoration: none;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 8px 16px;
+    border-radius: 12px;
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    cursor: pointer;
+}
+
+a.view-btn {
+    background: rgba(255,255,255,0.06);
+    color: #e2e8f0;
+    border: 1px solid rgba(148,163,184,0.2);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    margin-right: 8px;
+    margin-bottom: 5px;
+}
+
+a.view-btn:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #3b82f6, #1e40af);
+    color: white;
+    box-shadow: 0 10px 25px rgba(59,130,246,0.35);
+}
+
+.delete-btn {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+}
+
+.delete-btn:hover {
+    background: #ef4444;
+    color: white;
+    box-shadow: 0 8px 20px rgba(239, 68, 68, 0.3);
+}
+
+/* NOTIFICATION CARDS (DARK GLASS) */
+.notif-item {
+    display: flex;
+    gap: 20px;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(148,163,184,0.2);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.notif-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: white;
+    flex-shrink: 0;
+    background: #475569;
+    transition: transform 0.3s ease;
+}
+
+.notif-content { flex-grow: 1; }
+.notif-message { margin: 0 0 6px 0; font-size: 16px; color: #f1f5f9; }
+.notif-meta { 
+    display: flex; 
+    gap: 15px; 
+    margin-bottom: 15px; 
+    font-size: 12px; 
+    color: #94a3b8; 
+}
+.notif-actions { display: flex; gap: 10px; }
+.notif-actions form { display: inline-block; margin: 0; }
+
+/* COLORED VARIANTS */
+
+/* TRAINING */
+.notif-training .notif-icon { 
+    background: linear-gradient(135deg, #3b82f6, #38bdf8); 
+}
+.notif-training:hover {
+    background: rgba(59, 130, 246, 0.12);
+    border-color: rgba(59, 130, 246, 0.35);
+    box-shadow: 0 20px 40px rgba(59, 130, 246, 0.2);
+}
+
+/* EVALUATION */
+.notif-evaluation .notif-icon { 
+    background: linear-gradient(135deg, #6366f1, #8b5cf6); 
+}
+.notif-evaluation:hover {
+    background: rgba(99, 102, 241, 0.12);
+    border-color: rgba(99, 102, 241, 0.35);
+    box-shadow: 0 20px 40px rgba(99, 102, 241, 0.2);
+}
+
+/* Common Hover */
+.notif-item:hover {
+    transform: translateY(-5px) scale(1.005);
+}
+
+.notif-item:hover .notif-icon {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+/* EMPTY STATE */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 20px;
+    border: 2px dashed rgba(59,130,246,0.25);
+    color: #94a3b8;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1023px) {
+    .container {
+        max-width: 100%;
+        padding: 0 16px;
+    }
+
+    .header-card h2 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        margin: 20px auto;
+        padding: 0 12px;
+    }
+
+    .header-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .notification-icon-main {
+        font-size: 26px;
+        padding: 12px;
+    }
+
+    .notif-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 16px;
+        transform: none !important;
+    }
+
+    .notif-item:hover {
+        transform: none;
+    }
+
+    .notif-item:hover .notif-icon {
+        transform: none;
+    }
+
+    .notif-icon {
+        width: 46px;
+        height: 46px;
+        font-size: 18px;
+    }
+
+    .view-btn, .delete-btn {
+        flex: 1;
+        justify-content: center;
+        padding: 12px 10px;
+    }
+}
+
+@media (max-width: 400px) {
+    .header-card h2 {
+        font-size: 18px;
+    }
+
+    .notif-item {
+        padding: 14px;
+    }
+}
+
+
+

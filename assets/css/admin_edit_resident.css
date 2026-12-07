@@ -1,0 +1,209 @@
+/* AUTO-INJECTED LIGHT MODE SUPPORT V2 */
+:root {
+    --bg-0: #0b1220;
+    --bg-1: #0f1b2d;
+    --primary: #3b82f6;
+    --primary-dark: #1e40af;
+    --accent: #38bdf8;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --glass: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(148, 163, 184, 0.2);
+}
+
+body.light-mode {
+    --bg-0: #f4f7f6;
+    --bg-1: #ffffff;
+    --primary: #3b82f6;
+    --primary-dark: #1e40af;
+    --accent: #38bdf8;
+    --text: #333333;
+    --muted: #555555;
+    --glass: rgba(255, 255, 255, 0.9);
+    --glass-border: rgba(0, 0, 0, 0.1);
+    background-color: var(--bg-0) !important;
+    background-image: none !important;
+    color: var(--text) !important;
+}
+
+body.light-mode .card, body.light-mode table, body.light-mode .small-box {
+    background: var(--glass) !important;
+    border-color: var(--glass-border) !important;
+    color: var(--text) !important;
+}
+
+body.light-mode h1, body.light-mode h2, body.light-mode h3, body.light-mode h4, body.light-mode strong, body.light-mode span, body.light-mode div {
+    color: var(--text);
+}
+
+body.light-mode td, body.light-mode th {
+    color: var(--text) !important;
+    border-color: var(--glass-border) !important;
+}
+
+body.light-mode label, body.light-mode p {
+    color: var(--text) !important;
+}
+
+body.light-mode input, body.light-mode select, body.light-mode textarea {
+    background: rgba(0,0,0,0.03) !important;
+    color: var(--text) !important;
+    border-color: rgba(0,0,0,0.15) !important;
+}
+
+body.light-mode .empty-state, body.light-mode .empty-state i {
+    color: var(--muted) !important;
+}
+
+body.light-mode .reset-btn, body.light-mode .back-btn, body.light-mode .page-btn:not(.active), body.light-mode a:not(td a) button, body.light-mode button[type="button"]:not(td button) {
+    color: var(--text) !important;
+    background: rgba(0, 0, 0, 0.05) !important;
+    border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+body.light-mode .reset-btn:hover, body.light-mode .back-btn:hover, body.light-mode .page-btn:not(.active):hover, body.light-mode a:not(td a) button:hover, body.light-mode button[type="button"]:not(td button):hover {
+    background: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* GLOBAL BASE */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #e2e8f0;
+    min-height: 100vh;
+
+    background: #0b1220;
+    background-image:
+        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.25), transparent 50%),
+        radial-gradient(at 100% 0%, rgba(56, 189, 248, 0.18), transparent 50%),
+        radial-gradient(at 50% 100%, rgba(30, 64, 175, 0.22), transparent 55%);
+    background-attachment: fixed;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+/* GLASS CARD */
+.card {
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+    border-radius: 24px;
+    border: 1px solid rgba(148,163,184,0.15);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    padding: 30px;
+    transition: all 0.35s ease;
+    animation: fadeUp 0.6s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 60px rgba(59, 130, 246, 0.18);
+}
+
+/* HEADER */
+h2 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #f1f5f9;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    margin-top: 25px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #60a5fa;
+}
+
+/* INPUTS */
+.form-group label {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(148,163,184,0.25);
+    background: rgba(255,255,255,0.06);
+    font-size: 14px;
+    transition: all 0.3s ease;
+    color: #e2e8f0;
+    width: 100%;
+}
+
+/* FOCUS EFFECT */
+.form-group input:focus,
+.form-group select:focus {
+    background: rgba(255,255,255,0.10);
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 4px rgba(59,130,246,0.2);
+    outline: none;
+    transform: scale(1.01);
+}
+
+/* HOVER */
+.form-group input:hover,
+.form-group select:hover {
+    border-color: rgba(59,130,246,0.4);
+}
+
+/* BUTTONS */
+.btn-save {
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: none;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+
+    background: linear-gradient(135deg, #3b82f6, #1e40af);
+    box-shadow: 0 10px 25px rgba(59,130,246,0.4);
+    transition: all 0.3s ease;
+}
+
+.btn-save:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 35px rgba(59,130,246,0.5);
+}
+
+.btn-cancel {
+    padding: 12px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    color: #e2e8f0;
+    background: rgba(255,255,255,0.06);
+    transition: 0.3s ease;
+    border: 1px solid rgba(148,163,184,0.2);
+}
+
+.btn-cancel:hover {
+    background: rgba(59,130,246,0.15);
+    color: #60a5fa;
+    transform: translateY(-2px);
+}
+
+/* ANIMATION */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+

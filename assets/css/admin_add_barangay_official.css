@@ -1,0 +1,260 @@
+/* AUTO-INJECTED LIGHT MODE SUPPORT V2 */
+:root {
+    --bg-0: #0b1220;
+    --bg-1: #0f1b2d;
+    --primary: #3b82f6;
+    --primary-dark: #1e40af;
+    --accent: #38bdf8;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --glass: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(148, 163, 184, 0.2);
+}
+
+body.light-mode {
+    --bg-0: #f4f7f6;
+    --bg-1: #ffffff;
+    --primary: #3b82f6;
+    --primary-dark: #1e40af;
+    --accent: #38bdf8;
+    --text: #333333;
+    --muted: #555555;
+    --glass: rgba(255, 255, 255, 0.9);
+    --glass-border: rgba(0, 0, 0, 0.1);
+    background-color: var(--bg-0) !important;
+    background-image: none !important;
+    color: var(--text) !important;
+}
+
+body.light-mode .card, body.light-mode table, body.light-mode .small-box {
+    background: var(--glass) !important;
+    border-color: var(--glass-border) !important;
+    color: var(--text) !important;
+}
+
+body.light-mode h1, body.light-mode h2, body.light-mode h3, body.light-mode h4, body.light-mode strong, body.light-mode span, body.light-mode div {
+    color: var(--text);
+}
+
+body.light-mode td, body.light-mode th {
+    color: var(--text) !important;
+    border-color: var(--glass-border) !important;
+}
+
+body.light-mode label, body.light-mode p {
+    color: var(--text) !important;
+}
+
+body.light-mode input, body.light-mode select, body.light-mode textarea {
+    background: rgba(0,0,0,0.03) !important;
+    color: var(--text) !important;
+    border-color: rgba(0,0,0,0.15) !important;
+}
+
+body.light-mode .empty-state, body.light-mode .empty-state i {
+    color: var(--muted) !important;
+}
+
+body.light-mode .reset-btn, body.light-mode .back-btn, body.light-mode .page-btn:not(.active), body.light-mode a:not(td a) button, body.light-mode button[type="button"]:not(td button) {
+    color: var(--text) !important;
+    background: rgba(0, 0, 0, 0.05) !important;
+    border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+body.light-mode .reset-btn:hover, body.light-mode .back-btn:hover, body.light-mode .page-btn:not(.active):hover, body.light-mode a:not(td a) button:hover, body.light-mode button[type="button"]:not(td button):hover {
+    background: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* GLOBAL BASE (DASHBOARD THEME) */
+body {
+    font-family: "Segoe UI", sans-serif;
+    margin: 0;
+    color: #e2e8f0;
+    min-height: 100vh;
+
+    background-color: #0b1220;
+    background-image:
+        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.22), transparent 45%),
+        radial-gradient(at 100% 0%, rgba(56, 189, 248, 0.12), transparent 45%),
+        radial-gradient(at 50% 100%, rgba(30, 64, 175, 0.18), transparent 50%),
+        radial-gradient(at 100% 100%, rgba(15, 23, 42, 0.4), transparent 40%);
+    background-attachment: fixed;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* TITLE */
+h2 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 18px;
+    color: #f1f5f9;
+}
+
+/* BACK BUTTON (GLASS DARK) */
+a button {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    backdrop-filter: blur(12px);
+    color: #e2e8f0;
+}
+
+a button:hover {
+    transform: translateY(-3px);
+    border-color: rgba(59, 130, 246, 0.4);
+    color: #3b82f6;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* FORM (DARK GLASS CARD) */
+form {
+    margin-top: 15px;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 18px;
+    padding: 25px;
+
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+
+    display: grid;
+    gap: 14px;
+
+    transition: all 0.3s ease;
+}
+
+form:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+}
+
+/* INPUT FIELDS */
+input,
+select {
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    font-size: 14px;
+    outline: none;
+
+    backdrop-filter: blur(10px);
+    transition: all 0.25s ease;
+}
+
+input::placeholder {
+    color: #94a3b8;
+}
+
+/* focus glow */
+input:focus,
+select:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* LABELS */
+label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-bottom: -8px;
+}
+
+/* BUTTON (PRIMARY DASHBOARD) */
+button {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 14px;
+
+    background: linear-gradient(135deg, #3b82f6, #1e40af);
+    color: #ffffff;
+
+    box-shadow: 0 10px 25px rgba(59, 130, 246, 0.35);
+    transition: all 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 18px 40px rgba(59, 130, 246, 0.45);
+}
+
+button:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+/* FORM SPACING FIX */
+form br {
+    display: none;
+}
+
+/* RESPONSIVE (UNCHANGED) */
+@media (max-width: 1023px) {
+    h2 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 479px) {
+    .container {
+        padding: 0 12px;
+        margin: 20px auto;
+    }
+
+    h2 {
+        font-size: 20px;
+        margin-bottom: 12px;
+    }
+
+    form {
+        padding: 16px;
+        gap: 12px;
+        border-radius: 14px;
+        transform: none !important;
+    }
+
+    form:hover {
+        transform: none;
+        box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    input,
+    select {
+        font-size: 16px;
+        padding: 13px 12px;
+    }
+
+    button {
+        padding: 14px;
+        font-size: 15px;
+        width: 100%;
+        transform: none !important;
+    }
+
+    button:hover {
+        transform: none;
+    }
+
+    a button {
+        width: auto;
+        padding: 10px 14px;
+    }
+}
+
+
+

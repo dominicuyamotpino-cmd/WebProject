@@ -1,0 +1,577 @@
+/* AUTO-INJECTED LIGHT MODE SUPPORT V2 */
+:root {
+    --bg-0: #0b1220;
+    --bg-1: #0f1b2d;
+    --primary: #3b82f6;
+    --primary-dark: #1e40af;
+    --accent: #38bdf8;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --glass: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(148, 163, 184, 0.2);
+}
+
+body.light-mode {
+    --bg-0: #f4f7f6;
+    --bg-1: #ffffff;
+    --primary: #3b82f6;
+    --primary-dark: #1e40af;
+    --accent: #38bdf8;
+    --text: #333333;
+    --muted: #555555;
+    --glass: rgba(255, 255, 255, 0.9);
+    --glass-border: rgba(0, 0, 0, 0.1);
+    background-color: var(--bg-0) !important;
+    background-image: none !important;
+    color: var(--text) !important;
+}
+
+body.light-mode .card, body.light-mode table, body.light-mode .small-box {
+    background: var(--glass) !important;
+    border-color: var(--glass-border) !important;
+    color: var(--text) !important;
+}
+
+body.light-mode h1, body.light-mode h2, body.light-mode h3, body.light-mode h4, body.light-mode strong, body.light-mode span, body.light-mode div {
+    color: var(--text);
+}
+
+body.light-mode td, body.light-mode th {
+    color: var(--text) !important;
+    border-color: var(--glass-border) !important;
+}
+
+body.light-mode label, body.light-mode p {
+    color: var(--text) !important;
+}
+
+body.light-mode input, body.light-mode select, body.light-mode textarea {
+    background: rgba(0,0,0,0.03) !important;
+    color: var(--text) !important;
+    border-color: rgba(0,0,0,0.15) !important;
+}
+
+body.light-mode .empty-state, body.light-mode .empty-state i {
+    color: var(--muted) !important;
+}
+
+body.light-mode .reset-btn, body.light-mode .back-btn, body.light-mode .page-btn:not(.active), body.light-mode a:not(td a) button, body.light-mode button[type="button"]:not(td button) {
+    color: var(--text) !important;
+    background: rgba(0, 0, 0, 0.05) !important;
+    border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+body.light-mode .reset-btn:hover, body.light-mode .back-btn:hover, body.light-mode .page-btn:not(.active):hover, body.light-mode a:not(td a) button:hover, body.light-mode button[type="button"]:not(td button):hover {
+    background: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* GLOBAL BACKGROUND */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #0b1220;
+    color: #e2e8f0;
+
+    background-image:
+        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.25), transparent 50%),
+        radial-gradient(at 100% 0%, rgba(56, 189, 248, 0.18), transparent 50%),
+        radial-gradient(at 50% 100%, rgba(30, 64, 175, 0.22), transparent 55%),
+        radial-gradient(at 100% 100%, rgba(15, 23, 42, 0.8), transparent 40%);
+    background-attachment: fixed;
+}
+
+/* GLOBAL CONTAINER */
+.container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* GLASS CARD (Dark) */
+.card {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-radius: 20px;
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+    padding: 25px;
+    margin-bottom: 25px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 45px rgba(59, 130, 246, 0.15);
+}
+
+/* HEADER */
+h1,
+.page-title {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: #f1f5f9;
+}
+
+/* TOP BAR (RESET + PAGINATION) */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+/* RESET BUTTON */
+.reset-btn {
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    transition: background 0.25s ease, transform 0.25s ease,
+                box-shadow 0.25s ease, color 0.25s ease;
+    display: inline-block;
+}
+
+.reset-btn:hover {
+    background: linear-gradient(135deg, #3b82f6, #1e40af);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(59, 130, 246, 0.35);
+}
+
+/* PAGINATION */
+.pagination {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.page-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    color: #e2e8f0;
+    transition: background 0.2s ease, color 0.2s ease,
+                transform 0.2s ease, box-shadow 0.2s ease;
+    display: inline-block;
+}
+
+.page-btn:hover {
+    background: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
+    transform: translateY(-2px);
+}
+
+.page-btn.active {
+    background: linear-gradient(135deg, #3b82f6, #1e40af);
+    color: #fff;
+    border-color: #3b82f6;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
+}
+
+.page-btn.disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* FILTER FORM */
+form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+form input {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    background: rgba(255, 255, 255, 0.05);
+    color: #e2e8f0;
+    font-size: 13px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+form input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    outline: none;
+}
+
+/* SUBMIT BUTTON */
+button[type="submit"] {
+    background: linear-gradient(135deg, #3b82f6, #1e40af);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+}
+
+/* TABLE (Dark Glass) */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 16px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+thead {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+th {
+    padding: 14px;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #94a3b8;
+    letter-spacing: 1px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+td {
+    padding: 14px;
+    font-size: 13px;
+    color: #e2e8f0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    vertical-align: middle;
+}
+
+/* Remove border on last row */
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ROW HOVER */
+tbody tr {
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+tbody tr:hover {
+    background: rgba(59, 130, 246, 0.08);
+    transform: scale(1.01);
+}
+
+/* ADDRESS FIELDS */
+td:nth-child(7),
+td:nth-child(8),
+td:nth-child(9),
+td:nth-child(10),
+td:nth-child(11) {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+/* ACTION BUTTONS */
+.action-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-right: 5px;
+    display: inline-block;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    white-space: nowrap;
+}
+
+.view-btn {
+    background: rgba(59, 130, 246, 0.12);
+    color: #60a5fa;
+}
+
+.view-btn:hover {
+    background: #3b82f6;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.edit-btn {
+    background: rgba(16, 185, 129, 0.12);
+    color: #34d399;
+}
+
+.edit-btn:hover {
+    background: #10b981;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.delete-btn {
+    background: rgba(239, 68, 68, 0.12);
+    color: #f87171;
+}
+
+.delete-btn:hover {
+    background: #ef4444;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* EMPTY STATE */
+.empty-state {
+    text-align: center;
+    padding: 40px;
+    color: #94a3b8;
+}
+
+.empty-state i {
+    font-size: 40px;
+    margin-bottom: 10px;
+    opacity: 0.4;
+}
+
+/* ============================================
+   RESPONSIVE BREAKPOINTS
+   ============================================ */
+
+/* Large tablets / small laptops */
+@media (max-width: 1024px) {
+    .container {
+        padding: 0 15px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    form {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    }
+
+    th, td {
+        padding: 12px;
+    }
+}
+
+/* Tablets */
+@media (max-width: 900px) {
+    .top-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .pagination {
+        justify-content: center;
+    }
+
+    .reset-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    form {
+        grid-template-columns: 1fr;
+    }
+
+    button[type="submit"] {
+        width: 100%;
+    }
+
+    /* Card layout — hide thead, stack rows */
+    table thead {
+        display: none;
+    }
+
+    table,
+    tbody {
+        display: block;
+        width: 100%;
+    }
+
+    tbody tr {
+        display: block;
+        width: 100%;
+        margin-bottom: 14px;
+        background: rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        padding: 14px;
+        border-radius: 14px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        /* keep hover effect but no scale — avoid layout shift in card mode */
+        transition: background 0.25s ease;
+    }
+
+    tbody tr:hover {
+        background: rgba(59, 130, 246, 0.1);
+        transform: none;
+    }
+
+    td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 0;
+        border: none;
+        font-size: 13px;
+    }
+
+    td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #94a3b8;
+        flex-shrink: 0;
+        width: 40%;
+    }
+
+    /* Action cell — no label, buttons flow naturally */
+    td:last-child {
+        justify-content: flex-end;
+        padding-top: 12px;
+        margin-top: 6px;
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    td:last-child::before {
+        display: none;
+    }
+
+    .action-btn {
+        margin-right: 0;
+        flex: 1;
+        text-align: center;
+        min-width: 70px;
+    }
+}
+
+/* Mobile portrait */
+@media (max-width: 600px) {
+    h1,
+    .page-title {
+        font-size: 20px;
+        text-align: center;
+    }
+
+    .card {
+        padding: 15px;
+        border-radius: 16px;
+    }
+
+    .page-btn {
+        flex: 1;
+        text-align: center;
+        min-width: 36px;
+    }
+
+    td {
+        font-size: 12.5px;
+    }
+}
+
+/* Very small devices */
+@media (max-width: 400px) {
+    .container {
+        padding: 0 10px;
+    }
+
+    .card {
+        padding: 12px;
+    }
+
+    td {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+    }
+
+    td::before {
+        width: 100%;
+        margin-bottom: 2px;
+    }
+
+    td:last-child {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+}
+
+/* ============================================
+   TOUCH DEVICES — preserve glow/color, kill transforms
+   ============================================ */
+@media (hover: none) {
+    .card:hover {
+        transform: none;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+    }
+
+    tbody tr:hover {
+        transform: none;
+        background: rgba(59, 130, 246, 0.06);
+    }
+
+    .reset-btn:hover,
+    .page-btn:hover,
+    button[type="submit"]:hover,
+    .action-btn:hover {
+        transform: none;
+    }
+
+    /* Active states preserve color feedback */
+    .reset-btn:active {
+        background: linear-gradient(135deg, #3b82f6, #1e40af);
+        color: #fff;
+        box-shadow: 0 6px 15px rgba(59, 130, 246, 0.35);
+    }
+
+    button[type="submit"]:active {
+        box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+    }
+
+    .view-btn:active {
+        background: #3b82f6;
+        color: #fff;
+    }
+
+    .edit-btn:active {
+        background: #10b981;
+        color: #fff;
+    }
+
+    .delete-btn:active {
+        background: #ef4444;
+        color: #fff;
+    }
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+
+
